@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>開啟 Obsidian…</title>
+  <style>
+    body { font-family: -apple-system, "Segoe UI", system-ui, sans-serif;
+           text-align: center; padding: 2.5rem 1.25rem; color: #333; }
+    a { color: #6c4cf1; word-break: break-all; }
+    .hint { color: #888; font-size: 0.9rem; margin-top: 1.5rem; }
+  </style>
+</head>
+<body>
+  <p id="msg">正在開啟 Obsidian…</p>
+  <p id="manual" class="hint"></p>
+  <script>
+    (function () {
+      var uri = new URLSearchParams(window.location.search).get('uri') || '';
+      // Security: only ever hand off to the obsidian:// scheme, never an
+      // arbitrary URL (this page must not become an open redirect).
+      if (uri.slice(0, 11).toLowerCase() === 'obsidian://') {
+        window.location.replace(uri);
+        // Fallback link in case the browser blocks the automatic handoff.
+        var m = document.getElementById('manual');
+        m.innerHTML = '沒有自動開啟？<a id="lnk">點這裡手動開啟</a>';
+        document.getElementById('lnk').setAttribute('href', uri);
+      } else {
+        document.getElementById('msg').textContent = '無效的 Obsidian 連結。';
+      }
+    })();
+  </script>
+  <noscript>請啟用 JavaScript，或手動複製網址列的 uri 參數到 Obsidian。</noscript>
+</body>
+</html>
